@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>マテリアルリサイクル探究まとめ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfcff;--sf:#f3f0f7;--sf2:#e9e4f0;--on:#1c1b1f;--ov:#49454f;--p:#6750a4;--op:#fff;--pc:#eaddff;--opc:#21005d;--sc:#e8def8;--tc:#ffd8e4;--ol:#cac4d0;--st:#b3261e;--gold:#e0a100;--c1:#6750a4;--c2:#7d5260;--c3:#386a20;--c4:#cac4d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141218;--sf:#211f26;--sf2:#2b2930;--on:#e6e0e9;--ov:#cac4d0;--p:#d0bcff;--op:#381e72;--pc:#4f378b;--opc:#eaddff;--sc:#4a4458;--tc:#633b48;--ol:#49454f;--st:#f2b8b5;--gold:#f5c542;--c1:#d0bcff;--c2:#efb8c8;--c3:#9bd67e;--c4:#49454f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141218;--sf:#211f26;--sf2:#2b2930;--on:#e6e0e9;--ov:#cac4d0;--p:#d0bcff;--op:#381e72;--pc:#4f378b;--opc:#eaddff;--sc:#4a4458;--tc:#633b48;--ol:#49454f;--st:#f2b8b5;--gold:#f5c542;--c1:#d0bcff;--c2:#efb8c8;--c3:#9bd67e;--c4:#49454f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:130px;height:auto}
+body{margin:0;background:var(--bg);color:var(--on);font:400 16px/1.8 "Noto Sans JP",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ol)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.bar h1{font-size:18px;margin:0;font-weight:500;flex:1;min-width:180px;line-height:1.4}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--ol);background:transparent;color:var(--ov);font:500 13px "Noto Sans JP",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--sc);color:var(--opc);border-color:transparent}
+.chip.imp{background:var(--pc);color:var(--opc);border-color:transparent;font-weight:700}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px}
+main{max-width:980px;margin:0 auto;padding:16px}
+.hero{background:var(--pc);color:var(--opc);border-radius:28px;padding:28px}
+.hero h2{margin:0 0 8px;font-size:26px;line-height:1.4;font-weight:500}.hero p{margin:6px 0}
+section{margin:36px 0}
+section>h2{font-size:24px;font-weight:500;margin:0 0 4px;display:flex;gap:12px;align-items:center}
+section>h2 span{background:var(--p);color:var(--op);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:16px;flex:none}
+.lead{color:var(--ov);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.card{position:relative;background:var(--sf);border-radius:20px;padding:20px 20px 16px;margin:0 0 14px;border:1px solid transparent}
+.grid .card{margin:0}
+.card.on{border-color:var(--gold);background:var(--sf2)}
+.card h3{margin:0 40px 8px 0;font-size:17px;font-weight:700;line-height:1.5}
+.card p{margin:6px 0}.card ul{margin:6px 0;padding-left:20px}
+.star{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ov);font-size:22px;cursor:pointer}
+.star:hover{background:var(--sc)}.card.on .star{color:var(--gold)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:0 8px;background:var(--tc);color:var(--st);margin-bottom:6px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px;line-height:1.6}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--ol);vertical-align:top}
+th{background:var(--sc);color:var(--opc);font-weight:500}
+.warn{background:var(--tc);color:var(--st);border-radius:16px;padding:12px 16px;margin:10px 0;font-size:14.5px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow b{background:var(--sc);color:var(--opc);border-radius:12px;padding:6px 12px;font-size:13.5px;font-weight:500}
+.flow i{color:var(--ov);font-style:normal}
+svg{max-width:100%;height:auto}svg text{fill:var(--on);font-family:"Noto Sans JP",sans-serif}
+.q summary{cursor:pointer;font-weight:500;padding:6px 40px 6px 0}.q p{margin:6px 0 4px;color:var(--ov)}
+.empty{display:none;text-align:center;color:var(--ov);padding:40px}
+.fil .empty{display:block}.fil section.none,.fil .card.off{display:none}
+footer{text-align:center;color:var(--ov);font-size:13px;padding:30px 16px}
+</style></head><body>
+<header><div class="bar"><h1>マテリアルリサイクル探究まとめ</h1>
+<button class="chip imp" id="f" aria-pressed="false">★ 重要だけ見る <span id="n">0</span></button>
+<button class="chip" id="r">初期の印に戻す</button></div>
+<nav class="nav"><a class="chip" href="#s1">1 種類</a><a class="chip" href="#s2">2 日本の現状</a><a class="chip" href="#s3">3 EU比較</a><a class="chip" href="#s4">4 既存策</a><a class="chip" href="#s5">5 課題</a><a class="chip" href="#s6">6 独自提案</a><a class="chip" href="#s7">7 結論</a><a class="chip" href="#s8">8 追加考察</a><a class="chip" href="#s9">9 発表の注意</a></nav></header>
+<main id="m">
+<div class="hero" id="top"><h2>なぜ日本ではマテリアルリサイクルが進みにくいのか</h2>
+<p>― 資源を循環させる社会の実現に向けて、人間にできること ―</p>
+<p><b>仮説：</b>原因は技術不足だけではない。分別・回収・選別・再資源化が連携せず、再生資源の品質と経済性を確保しにくいため。製品設計から廃棄後までを一体で考える必要がある。</p>
+<p><b>対象：</b>プラスチック（金属・紙・ガラスなど全体の結論ではない）。　★＝重要の印。カードの星を押すと自分の印を付け外しでき、上のボタンで印だけを一覧できます。</p></div>
+
+<section id="s1"><h2><span>1</span>リサイクルの種類</h2><p class="lead">リサイクルは3種類。「物質の循環」と「エネルギー回収」は別物。</p>
+<div class="grid">
+<article class="card" data-k="mr" data-i="1"><h3>マテリアルリサイクル</h3><p>物理的・機械的に加工し、<b>材料として再利用</b>（例：ボトルtoボトル、古紙→紙）。</p><p>◎天然資源の削減／価値を維持しやすい　△再生で品質低下・異素材混入・回収選別コスト</p></article>
+<article class="card" data-k="cr"><h3>ケミカルリサイクル</h3><p>化学的に分解し原料・モノマーへ。熱分解・解重合・ガス化。</p><p>◎難しい廃プラも処理可能性　△高エネルギー・高コスト。分解油を燃料にすればエネルギー回収に近い。</p></article>
+<article class="card" data-k="tr"><h3>サーマルリサイクル</h3><p>燃焼して熱を回収（発電・温水・地域暖房）。</p><p>◎汚れ・混合にも対応、減容　△<b>プラスチックの原料には戻らない</b>。</p></article></div>
+<article class="card" data-k="flow1"><h3>プラスチックのマテリアルリサイクル工程</h3><div class="flow"><b>回収</b><i>→</i><b>選別</b><i>→</i><b>洗浄</b><i>→</i><b>破砕（フレーク）</b><i>→</i><b>再生原料化（ペレット）</b><i>→</i><b>製品化</b></div></article>
+<article class="card" data-k="cmp" data-i="1"><span class="badge">重要</span><h3>3種類の比較</h3><div class="tw"><table><tr><th>項目</th><th>マテリアル</th><th>ケミカル</th><th>サーマル</th></tr><tr><td>方法</td><td>物理的加工</td><td>化学的分解・変換</td><td>燃焼</td></tr><tr><td>資源の形</td><td>材料</td><td>化学原料など</td><td>熱エネルギー</td></tr><tr><td>原料品質への依存</td><td>高い</td><td>方法で異なる</td><td>比較的低い</td></tr><tr><td>元の素材への循環</td><td>可能</td><td>方法によって可能</td><td>不可能</td></tr><tr><td>主な課題</td><td>異物混入・品質低下</td><td>高コスト・エネルギー</td><td>資源が失われる</td></tr></table></div><p>本研究が注目する理由：天然資源の採取削減という循環の基本に直結するため。ただしリデュース・リユースも重要。</p></article></section>
+
+<section id="s2"><h2><span>2</span>日本の現状</h2><p class="lead">有効利用率は高いが、材料としての循環（マテリアル）は高くない。</p>
+<article class="card" data-k="chart" data-i="1"><span class="badge">重要</span><h3>廃プラスチックの処理方法（2022年・経産省関連資料）</h3>
+<svg viewBox="0 0 640 190" role="img" aria-label="日本とEUの処理方法別割合">
+<text x="0" y="46" font-size="15">日本</text><text x="0" y="116" font-size="15">EU</text>
+<g transform="translate(50,22)"><rect width="22" height="38" fill="var(--c1)"/><rect x="22" width="3" height="38" fill="var(--c2)"/><rect x="25" width="372" height="38" fill="var(--c3)"/><rect x="397" width="78" height="38" fill="var(--c4)"/></g>
+<g transform="translate(50,92)"><rect width="161" height="38" fill="var(--c1)"/><rect x="161" width="2" height="38" fill="var(--c2)"/><rect x="163" width="298" height="38" fill="var(--c3)"/><rect x="461" width="139" height="38" fill="var(--c4)"/></g>
+<text x="52" y="82" font-size="13">マテ 22.0%</text><text x="52" y="152" font-size="13">マテ 26.9%</text>
+<text x="200" y="46" font-size="13" fill="#fff" style="fill:#fff">サーマル 62.0%</text><text x="270" y="116" font-size="13" style="fill:#fff">サーマル 49.6%</text>
+<text x="440" y="46" font-size="12">残り13%</text><text x="520" y="116" font-size="12">残り23.2%</text>
+<g font-size="12"><rect x="50" y="168" width="12" height="12" fill="var(--c1)"/><text x="68" y="179">マテリアル</text><rect x="150" y="168" width="12" height="12" fill="var(--c2)"/><text x="168" y="179">ケミカル(日3.0/EU0.3)</text><rect x="330" y="168" width="12" height="12" fill="var(--c3)"/><text x="348" y="179">サーマル</text><rect x="420" y="168" width="12" height="12" fill="var(--c4)"/><text x="438" y="179">その他（100−合計で算出）</text></g></svg>
+<ul><li>マテリアル：日本22.0%、EU26.9%（<b>差4.9ポイント</b>）</li><li>サーマル：日本62.0%、EU49.6%</li></ul>
+<div class="warn">この差だけで「日本の政策全体が劣る」とは言えない。発生量・回収方法・統計分類が異なる。</div></article>
+<article class="card" data-k="eff" data-i="1"><span class="badge">重要</span><h3>有効利用率 ≠ マテリアルリサイクル率</h3><p>有効利用率にはサーマルも含まれる。80%が熱利用でも「80%が新しいプラスチックになった」わけではない。「日本はリサイクルしていない」は誤り。正しくは<b>サーマルへの依存度が高く、マテリアルの割合がEUより低い</b>。</p></article>
+<div class="grid">
+<article class="card" data-k="why"><h3>サーマルが多い理由</h3><ul><li>焼却中心の処理システム（国土・人口密度・最終処分場の確保難）</li><li>汚れ・複合素材はマテリアルに不向き</li><li>再生原料は新品より高価になりやすく、品質も不安定で需要が弱い</li></ul></article>
+<article class="card" data-k="four" data-i="1"><span class="badge">重要</span><h3>4つの構造的課題</h3><div class="tw"><table style="min-width:0"><tr><td>回収</td><td>適した廃プラを確保しにくい</td></tr><tr><td>選別</td><td>異樹脂・異物の混入</td></tr><tr><td>技術</td><td>品質低下・複合素材</td></tr><tr><td>経済</td><td>製造費用・需要の不安定</td></tr></table></div><p>連鎖：選別不足→品質低下→需要減→価格下落→投資困難。</p></article></div></section>
+
+<section id="s3"><h2><span>3</span>ヨーロッパとの比較</h2><p class="lead">EUは循環型経済（サーキュラーエコノミー）として、個人の努力ではなく制度の組み合わせで進める。</p>
+<div class="grid">
+<article class="card" data-k="epr"><h3>① EPR（拡大生産者責任）</h3><p>製造・販売企業に廃棄後の回収・リサイクルも負わせる。リサイクルしやすい設計への動機になる。</p></article>
+<article class="card" data-k="dfr"><h3>② 設計段階から（Design for Recycling）</h3><ul><li>単一素材化</li><li>キャップ・ラベルを分離しやすく</li><li>着色の抑制</li><li>接着剤・多層構造の削減</li></ul></article>
+<article class="card" data-k="lab"><h3>④ 回収・分別の統一</h3><p>共通ルール、2028年以降の調和ラベルで分別を分かりやすく→異物混入を減らす。</p></article></div>
+<article class="card" data-k="ppwr" data-i="1"><span class="badge">重要</span><h3>③ PPWR：再生材の使用を義務化（需要側へ）</h3><p>2025年2月発効、2026年8月12日適用開始。再生原料の需要を安定させ、設備投資を促す。</p><div class="tw"><table><tr><th>包装の種類</th><th>2030年</th><th>2040年</th></tr><tr><td>PET主成分の接触用途（飲料ボトル除く）</td><td>30%</td><td>50%</td></tr><tr><td>PET以外の接触用途（飲料ボトル除く）</td><td>10%</td><td>25%</td></tr><tr><td>使い捨てプラ飲料ボトル</td><td>30%</td><td>65%</td></tr><tr><td>その他のプラ包装</td><td>35%</td><td>65%</td></tr></table></div><p>ただし義務化だけでは不十分。品質・供給量を回収・選別・再生技術と一体で整える必要がある。</p></article>
+<article class="card" data-k="stat" data-i="1"><span class="badge">重要</span><h3>統計の落とし穴</h3><div class="tw"><table><tr><th>指標</th><th>対象</th><th>値</th></tr><tr><td>日22%／EU26.9%</td><td>廃プラ全体の処理方法</td><td>同一資料で比較可</td></tr><tr><td>Eurostat（2022）</td><td>プラ容器包装のリサイクル率</td><td>41%</td></tr></table></div><div class="warn">41%と日本の22%を比べて「EUは約2倍」とするのは不適切。</div></article>
+<article class="card" data-k="jpeu"><h3>日本とEUの制度の違い</h3><div class="tw"><table><tr><th>項目</th><th>日本</th><th>EU</th></tr><tr><td>方向性</td><td>分別回収・再資源化の促進</td><td>循環経済の実現</td></tr><tr><td>企業責任</td><td>法律に基づく事業者責任</td><td>EPRで明確化</td></tr><tr><td>製品設計</td><td>配慮設計を促進</td><td>リサイクル可能性を規則で要求</td></tr><tr><td>再生材需要</td><td>利用促進・支援策中心</td><td>含有率を義務化</td></tr><tr><td>分別・回収</td><td>自治体ごとに異なる</td><td>共通ルールへ調和</td></tr></table></div><p>日本にも制度はある。「EUだけにある」という意味ではない。</p></article>
+<article class="card" data-k="learn"><h3>日本が学べる3点</h3><p>①リサイクルを企業の責任として捉える　②設計段階から考える　③再生原料の需要を確保する</p></article></section>
+
+<section id="s4"><h2><span>4</span>日本の既存の解決策</h2>
+<div class="grid">
+<article class="card" data-k="law"><h3>プラスチック資源循環促進法（2022年4月施行）</h3><p>設計・製造→販売・提供→排出・回収→再資源化のライフサイクル全体が対象。市区町村による容器包装と製品プラの一括回収など。</p></article>
+<article class="card" data-k="pet"><h3>PETボトルの水平リサイクル</h3><p>回収→異物除去→破砕→洗浄・精製→再生PET→新ボトル。単一素材で回収しやすいPETに向く。</p></article>
+<article class="card" data-k="ai"><h3>AI・近赤外線の自動選別</h3><p>吸収・反射波長の違いで樹脂を判別し、圧縮空気で仕分け。黒色プラ（カーボンブラック）は苦手。</p></article>
+<article class="card" data-k="qual"><h3>再生プラの品質向上</h3><p>溶融ろ過／添加剤による物性改善／コンパウンド（新品や補強材と混合）。</p></article>
+<article class="card" data-k="reg"><h3>企業・自治体の連携</h3><div class="flow"><b>家庭</b><i>→</i><b>自治体・回収</b><i>→</i><b>リサイクル事業者</b><i>→</i><b>地域の製造企業</b></div></article></div></section>
+
+<section id="s5"><h2><span>5</span>既存の解決策の課題</h2><p class="lead">発表で特に重要な部分。「できること」と「できないこと」を分析する。</p>
+<article class="card" data-k="lim" data-i="1"><span class="badge">重要</span><h3>解決策ごとの限界</h3><div class="tw"><table><tr><th>解決策</th><th>限界</th></tr><tr><td>資源循環促進法</td><td>自治体で回収方法が違う／企業（特に中小）の設計・設備の費用負担は残る</td></tr><tr><td>PET水平リサイクル</td><td>多層包装など他素材には使えない／回収物の品質が不安定</td></tr><tr><td>AI・自動選別</td><td>識別できても物理的に分離できない（接着・ラベル）／高額</td></tr><tr><td>品質向上技術</td><td>添加で再生材比率が下がる／劣化度のばらつき／需要不足</td></tr><tr><td>地域内循環</td><td>回収量・処理能力・再生材需要の3つを同時に確保する必要</td></tr></table></div></article>
+<article class="card" data-k="root" data-i="1"><span class="badge">重要</span><h3>共通する根本問題</h3><p>廃棄後の回収・選別・再生に重点があり、<b>廃棄物になる前に再資源化の難しさを減らす仕組み</b>と、各段階の<b>情報共有</b>が不足。</p><div class="flow"><b>製造：リサイクルしにくい製品</b><i>→</i><b>排出：素材が分からない</b><i>→</i><b>選別：異素材が混ざる</b><i>→</i><b>再生：高品質化できず需要も限定</b></div></article></section>
+
+<section id="s6"><h2><span>6</span>独自の解決策</h2><p class="lead">製品情報連携型・地域循環リサイクルシステム ― 製造から廃棄後の再資源化までをデータでつなぐ</p>
+<article class="card" data-k="sys" data-i="1"><span class="badge">重要</span><h3>システムの全体像</h3>
+<div class="flow"><b>① 設計・製造（素材情報をQR等に記録）</b><i>→</i><b>② 使用・排出・回収</b><i>→</i><b>③ 情報＋AI・センサーで選別</b><i>→</i><b>④ 再生原料の製造・品質データ管理</b><i>→</i><b>⑤ 地域企業で再利用</b><i>↺</i></div><p>既存技術を否定せず、情報で連結して活かす。</p></article>
+<div class="grid">
+<article class="card" data-k="p1"><h3>提案① 素材情報の記録</h3><p>樹脂の種類、素材数、添加剤・着色剤、ラベル・接着剤、分離可能部品、推奨再資源化方法など。選別の判断を補助。</p></article>
+<article class="card" data-k="p2"><h3>提案② 設計段階の評価</h3><p>素材の単純さ・分離・選別・再生時品質・再生後の需要を数値化。実際の再生工程に基づく基準が必要。</p></article>
+<article class="card" data-k="p3"><h3>提案③ 需要と供給の結び付け</h3><p>企業が必要な再生原料を登録→地域の廃プラ把握→照合→回収対象を決定→製造・購入。</p></article>
+<article class="card" data-k="p4"><h3>提案④ 品質のデータ管理</h3><p>MFR（一定条件で溶融樹脂が流れる量。流動性・分子量変化の指標）、引張・衝撃強度、密度、水分、異物率、色・臭気。MFRだけで判断はできない。</p></article></div>
+<div class="grid">
+<article class="card" data-k="feas" data-i="1"><span class="badge">重要</span><h3>実現上の課題</h3><ul><li>QRの汚れ・破損・剥離→センサーと併用</li><li>企業間の共通データ形式・営業秘密の保護</li><li>設備投資→地域・製品を絞って実証</li><li>用途別の品質基準（食品容器と建材は別）</li></ul></article>
+<article class="card" data-k="exp" data-i="1"><span class="badge">重要</span><h3>効果の検証（実証実験）</h3><p>A：従来方式／B：素材情報を利用。条件をそろえて比較。</p><div class="tw"><table style="min-width:0"><tr><td>選別精度</td><td>異物混入率</td></tr><tr><td>MFR・強度</td><td>処理費用・時間</td></tr><tr><td colspan="2">CO₂排出量</td></tr></table></div></article></div>
+<article class="card" data-k="orig"><h3>独自性</h3><p>新装置の開発ではなく、QR・デジタル情報・AI選別・品質測定・地域循環を<b>一つの情報システムとして連携</b>させる点。「世界初」などの誇張は避ける。</p></article></section>
+
+<section id="s7"><h2><span>7</span>考察・結論</h2>
+<article class="card" data-k="found"><h3>分かったこと</h3><ul><li>日本は有効利用率が高いがマテリアルの割合は低い</li><li>原因は技術だけでなく、経済・社会制度（需要の確保）も</li><li>EUは設計から廃棄後まで一体の政策</li><li>日本の既存策は個別に機能し、各段階の連携に改善余地</li></ul></article>
+<article class="card" data-k="human" data-i="1"><span class="badge">重要</span><h3>人間が地球にできること</h3><p>リサイクルで全てが解決するわけではなく、回収・洗浄・再加工にもエネルギーが要る。生活・産業の影響を理解し、それを小さくする<b>社会の仕組みを科学技術で作ること</b>。得たものを無駄にしない社会へ。</p></article>
+<article class="card" data-k="concl" data-i="1"><span class="badge">重要</span><h3>最終結論</h3><p>技術開発だけでなく、製造から再利用までを一体で考える。企業の設計・消費者の分別・自治体と事業者の回収・製造企業の再生材利用の連携が鍵。最初から再利用しやすい製品を作る方が効率的。まず特定の地域・製品で実証し、費用対効果と環境負荷削減を検証する。</p></article></section>
+
+<section id="s8"><h2><span>8</span>追加考察</h2>
+<article class="card" data-k="lca" data-i="1"><span class="badge">重要</span><h3>リサイクルは本当に環境に優しいか？ ― LCA</h3><p>回収輸送・選別・洗浄・加熱・加工でも環境負荷は発生。LCA（ライフサイクルアセスメント）で原料採取〜廃棄・再資源化まで定量評価する。提案システム自体（QR印刷・読取設備）にもLCAが必要。</p><div class="tw"><table style="min-width:0"><tr><td>温室効果ガス</td><td>エネルギー消費</td><td>水使用量</td><td>資源消費</td><td>廃棄物発生</td></tr></table></div></article>
+<div class="grid">
+<article class="card" data-k="deg"><h3>プラスチックが劣化する仕組み</h3><p>高分子（モノマーが多数結合）。<b>熱劣化</b>（溶融加熱で分子鎖切断）、<b>酸化劣化</b>、<b>紫外線劣化</b>で強度・伸びが低下。材質だけでなく劣化度の評価も必要。</p></article>
+<article class="card" data-k="3r" data-i="1"><span class="badge">重要</span><h3>リサイクルには限界：3Rの優先順位</h3>
+<svg viewBox="0 0 300 150" role="img" aria-label="3Rの優先順位"><polygon points="150,8 40,140 260,140" fill="var(--sc)"/><polygon points="150,8 112,52 188,52" fill="var(--c1)"/><polygon points="112,52 188,52 224,96 76,96" fill="var(--c2)"/><text x="150" y="42" text-anchor="middle" font-size="13" style="fill:#fff">Reduce</text><text x="150" y="80" text-anchor="middle" font-size="13" style="fill:#fff">Reuse</text><text x="150" y="124" text-anchor="middle" font-size="14">Recycle</text></svg>
+<p>廃棄物を出さない→繰り返し使う→資源として再利用。</p></article></div></section>
+
+<section id="s9"><h2><span>9</span>発表の注意点と想定質問</h2>
+<article class="card" data-k="note" data-i="1"><span class="badge">重要</span><h3>注意点</h3><ul><li>「日本はリサイクルしていない」と言わない（有効利用率は高い）</li><li>22%/26.9%と41%は別指標、直接比較しない</li><li>サーマルを全否定しない：可能なものは材料へ、困難なものは環境負荷を考えて処理</li><li>新規性を誇張しない／効果は定量評価で示す</li></ul></article>
+<article class="card q" data-k="qa" data-i="1"><span class="badge">重要</span><h3>想定Q&amp;A（要点）</h3>
+<details><summary>有効利用率が高いのに、なぜ問題？</summary><p>サーマルを含むため。天然資源の抑制には材料として再利用する割合が重要。</p></details>
+<details><summary>ケミカルの方が優れている？</summary><p>一概には言えない。エネルギーが大きい場合があり、素材・品質・環境負荷で選ぶ。</p></details>
+<details><summary>QRで精度が上がる理由とQR自体の資源は？</summary><p>回収時に材質・構成が分かり補助になる。印刷等の負荷が削減分を上回らないかLCAで検証。</p></details>
+<details><summary>再生材は新品と同じ品質にできる？／高コストなら使われない？</summary><p>分子構造の変化は完全には戻せないので用途に応じて確保。需要を安定させる支援・制度や、選別効率化によるコスト低減が必要。</p></details>
+<details><summary>EUの制度をなぜそのまま導入しない？</summary><p>人口密度・処理施設・産業構造・自治体制度が違うため、日本に合わせて調整する。</p></details>
+<details><summary>使用自体を減らす方がよくない？／温暖化は必ず改善する？</summary><p>その通りで、リデュース優先。ただし医療・食品保存は必要。改善は必ずではなく、LCAで評価する。</p></details></article>
+<article class="card" data-k="flow2"><h3>発表の論理構造</h3><div class="flow"><b>問題提起</b><i>→</i><b>原因分析</b><i>→</i><b>既存策の検証</b><i>→</i><b>独自提案</b><i>→</i><b>最終考察</b></div></article>
+<article class="card" data-k="ref"><h3>主な参考資料</h3><p>経済産業省・環境省の資料／Eurostat／European Commission／EUR-Lex（PPWR、規則2025/40）。数値は対象年・対象物・算出方法も確認する。</p></article></section>
+<p class="empty">★の印が付いたカードがありません。</p>
+</main>
+<footer>探究研究発表レポートの要約サイト ・ <a class="chip" href="#top">先頭へ</a></footer>
+<script>
+(function(){var K="rc-imp",cards=[].slice.call(document.querySelectorAll(".card[data-k]")),set={};
+function def(){var o={};cards.forEach(function(c){if(c.dataset.i)o[c.dataset.k]=1});return o}
+try{var s=localStorage.getItem(K);set=s?JSON.parse(s):def()}catch(e){set=def()}
+function save(){try{localStorage.setItem(K,JSON.stringify(set))}catch(e){}}
+var fb=document.getElementById("f"),nb=document.getElementById("n"),b=document.body;
+function render(){var on=fb.getAttribute("aria-pressed")==="true",n=0;
+cards.forEach(function(c){var o=!!set[c.dataset.k];if(o)n++;c.classList.toggle("on",o);c.classList.toggle("off",on&&!o);var t=c.querySelector(".star");t.textContent=o?"★":"☆";t.setAttribute("aria-label",o?"重要の印を外す":"重要の印を付ける")});
+nb.textContent=n;b.classList.toggle("fil",on&&n===0);
+document.querySelectorAll("section").forEach(function(s){s.classList.toggle("none",on&&!s.querySelector(".card.on"))});
+document.documentElement.classList.toggle("filtering",on);
+if(on&&n>0)document.querySelector(".empty").style.display="none";else document.querySelector(".empty").style.display=""}
+cards.forEach(function(c){var t=document.createElement("button");t.className="star";t.type="button";t.onclick=function(){var k=c.dataset.k;if(set[k])delete set[k];else set[k]=1;save();render()};c.appendChild(t)});
+fb.onclick=function(){fb.setAttribute("aria-pressed",fb.getAttribute("aria-pressed")==="true"?"false":"true");render();window.scrollTo(0,0)};
+document.getElementById("r").onclick=function(){set=def();save();render()};
+render()})();
+</script></body></html>
